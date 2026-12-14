@@ -275,7 +275,7 @@ server <- function(input, output, session) {
   output$SeasonalBarChart <- renderPlot({
     
     plot_width <- session$clientData$output_SeasonalBarChart_width
-    is_narrow <- !is.null(plot_width) && plot_width < 600
+    is_narrow <- !is.null(plot_width) && plot_width < 800
     
     df_seasons <- df_perceptions %>%
       filter(Year == input$year_p, Region == "Thompson Okanagan")

@@ -120,6 +120,18 @@ ui <- dashboardPage(
 
 #OVERVIEW TAB-----------------------------------------------------------------------------------------------------
   dashboardBody(
+    
+   tags$style(HTML("
+          @media (min-width: 601px) and (max-width: 1100px) {
+            .tablet .col-sm-4 {
+              width: 100% !important;
+              max-width: 100% !important;}
+ 
+            .tablet .col-sm-3 {
+              width: 100% !important;
+              max-width: 100% !important;}
+          }")),
+    
     use_theme(TOTA_theme),
     
     tabItems(
@@ -274,10 +286,13 @@ ui <- dashboardPage(
             subtitle = "Updated manually by TOTA."
           ),
           
-          valueBoxOutput("AvgAcross3", width = 4),
-          valueBoxOutput("TOHighest", width = 4),
-          valueBoxOutput("TOvsBC", width = 4), #pp avg positive sentiment
-          
+          div(
+            class = "tablet",
+            valueBoxOutput("AvgAcross3", width = 4),
+            valueBoxOutput("TOHighest", width = 4),
+            valueBoxOutput("TOvsBC", width = 4) #pp avg positive sentiment
+          ),
+
           box(
             title = "Resident Perceptions of Tourism",
             solidHeader = TRUE,
@@ -362,11 +377,14 @@ ui <- dashboardPage(
             )
           ),
           
-          valueBoxOutput("TooMany", width = 3),
-          valueBoxOutput("JustRight", width = 3),
-          valueBoxOutput("TooFew", width = 3),
-          valueBoxOutput("ppDiff", width = 3), #TO vs BC  too many pp
-          
+          div(
+            class = "tablet",
+            valueBoxOutput("TooMany", width = 3),
+            valueBoxOutput("JustRight", width = 3),
+            valueBoxOutput("TooFew", width = 3),
+            valueBoxOutput("ppDiff", width = 3) #TO vs BC  too many pp
+          ),
+
           uiOutput("SeasonalBarChartBox"),
           
           box(
